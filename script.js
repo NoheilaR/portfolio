@@ -1,6 +1,21 @@
 // === Projets ===
 const projects = [
   {
+    id: 35,
+    title: { fr: "Du tableau Excel à l’appli", en: "From spreadsheet to app" },
+    type: "personnel",
+    description: { fr: "Démo complète d’un outil sur mesure pour une entreprise de chauffage fictive : saisie des bons sur téléphone, contrôle des doublons, import d’un ancien fichier Excel, suivi de facturation, export Excel et bon PDF. À essayer en ligne, sans inscription.", en: "Full demo of a custom tool replacing a spreadsheet: mobile job sheets, duplicate checks, Excel import, invoicing follow-up, Excel and PDF export." },
+    tech: [
+      { name: "Vue.js", icon: "fab fa-vuejs" },
+      { name: "TypeScript", icon: "fas fa-code" },
+      { name: "IndexedDB", icon: "fas fa-database" }
+    ],
+    img: "assets/img/demo-excel-outil.jpg",
+    link: "https://demo.noheila-dev.fr/",
+    featured: true,
+    badge: "Démo à essayer"
+  },
+  {
     id: 33,
     title: { fr: "Stampik", en: "Stampik" },
     type: "client",
@@ -14,8 +29,7 @@ const projects = [
     link: "https://stampik.fr/",
     demoVideo: "assets/video/stampik-demo.mp4",
     demoCredit: "Vidéo de démo : motion design réalisé par mes soins.",
-    featured: true,
-    badge: "Dernier projet"
+    featured: true
   },
   {
     id: 27,
