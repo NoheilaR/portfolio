@@ -4,7 +4,7 @@ const projects = [
     id: 35,
     title: { fr: "Du tableau Excel à l’appli", en: "From spreadsheet to app" },
     type: "personnel",
-    description: { fr: "Démo complète d’un outil sur mesure pour une entreprise de chauffage fictive : saisie des bons sur téléphone, contrôle des doublons, import d’un ancien fichier Excel, suivi de facturation, export Excel et bon PDF. À essayer en ligne, sans inscription.", en: "Full demo of a custom tool replacing a spreadsheet: mobile job sheets, duplicate checks, Excel import, invoicing follow-up, Excel and PDF export." },
+    description: { fr: "Un outil sur mesure qui remplace un tableau Excel : saisie sur téléphone, doublons détectés, suivi de facturation. À essayer en ligne.", en: "Full demo of a custom tool replacing a spreadsheet: mobile job sheets, duplicate checks, Excel import, invoicing follow-up, Excel and PDF export." },
     tech: [
       { name: "Vue.js", icon: "fab fa-vuejs" },
       { name: "TypeScript", icon: "fas fa-code" },
