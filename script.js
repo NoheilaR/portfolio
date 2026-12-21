@@ -282,6 +282,47 @@ const portfolioGrid = document.getElementById('portfolioGrid');
 const designGrid = document.getElementById('designGrid');
 const modalsContainer = document.getElementById('modalsContainer');
 
+// === Swiper des projets (mobile uniquement) ===
+let portfolioSwiper = null;
+
+function initPortfolioSwiper() {
+  const root = document.getElementById('portfolioSwiper');
+  if (!root || !portfolioGrid || typeof Swiper === 'undefined') return;
+
+  const mq = window.matchMedia('(max-width: 768px)');
+
+  const update = () => {
+    const cards = portfolioGrid.querySelectorAll('.project-card');
+
+    if (mq.matches && !portfolioSwiper) {
+      root.classList.add('swiper');
+      portfolioGrid.classList.add('swiper-wrapper');
+      cards.forEach(card => card.classList.add('swiper-slide'));
+      portfolioSwiper = new Swiper(root, {
+        slidesPerView: 1.1,
+        spaceBetween: 15,
+        grabCursor: true,
+        pagination: {
+          el: root.querySelector('.portfolio-pagination'),
+          clickable: true
+        },
+        breakpoints: {
+          560: { slidesPerView: 1.6 }
+        }
+      });
+    } else if (!mq.matches && portfolioSwiper) {
+      portfolioSwiper.destroy(true, true);
+      portfolioSwiper = null;
+      root.classList.remove('swiper');
+      portfolioGrid.classList.remove('swiper-wrapper');
+      cards.forEach(card => card.classList.remove('swiper-slide'));
+    }
+  };
+
+  update();
+  mq.addEventListener('change', update);
+}
+
 function renderProjects() {
   if (!portfolioGrid || !modalsContainer) return;
 
@@ -429,6 +470,7 @@ function renderDesignWorks() {
 document.addEventListener('DOMContentLoaded', () => {
   // Rendu des projets
   renderProjects();
+  initPortfolioSwiper();
 
   // Rendu des travaux de design
   renderDesignWorks();

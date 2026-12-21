@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
@@ -188,8 +189,11 @@
       <p class="section-subtitle">Développement web & applications</p>
     </div>
 
-    <div class="bento-container portfolio-grid" id="portfolioGrid">
-      <!-- Sera rempli par JavaScript -->
+    <div class="portfolio-swiper" id="portfolioSwiper">
+      <div class="bento-container portfolio-grid" id="portfolioGrid">
+        <!-- Sera rempli par JavaScript -->
+      </div>
+      <div class="swiper-pagination portfolio-pagination"></div>
     </div>
   </section>
 
@@ -352,6 +356,7 @@
   <div id="modalsContainer"></div>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

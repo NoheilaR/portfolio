@@ -845,7 +845,6 @@ html {
   font-size: 18px;
   padding: 25px;
   background: rgba(255,184,0,0.1);
-  border-left: 4px solid var(--primary);
   border-radius: 8px;
   margin-top: 30px;
 }
@@ -1002,6 +1001,42 @@ html {
   flex-wrap: wrap;
   gap: 10px;
   margin: 15px 0;
+}
+
+/* ==================== PORTFOLIO SWIPER (mobile) ==================== */
+.portfolio-pagination {
+  display: none;
+}
+
+.portfolio-swiper.swiper {
+  padding: 0 20px 50px;
+}
+
+.portfolio-swiper.swiper .portfolio-grid.swiper-wrapper {
+  display: flex;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.portfolio-swiper.swiper .project-card.swiper-slide {
+  height: auto;
+}
+
+.portfolio-swiper.swiper .portfolio-pagination {
+  display: block;
+  bottom: 10px;
+}
+
+.portfolio-pagination .swiper-pagination-bullet {
+  background: var(--dark);
+  opacity: 0.25;
+}
+
+.portfolio-pagination .swiper-pagination-bullet-active {
+  background: var(--primary);
+  opacity: 1;
 }
 
 /* ==================== RESPONSIVE ==================== */
