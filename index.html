@@ -189,11 +189,19 @@
       <p class="section-subtitle">Développement web & applications</p>
     </div>
 
-    <div class="portfolio-swiper" id="portfolioSwiper">
-      <div class="bento-container portfolio-grid" id="portfolioGrid">
-        <!-- Sera rempli par JavaScript -->
+    <div class="portfolio-rows">
+      <div class="swiper portfolio-swiper" id="portfolioRowA">
+        <div class="swiper-wrapper" id="portfolioGrid">
+          <!-- Sera rempli par JavaScript -->
+        </div>
+        <div class="swiper-scrollbar portfolio-scrollbar"></div>
+        <button type="button" class="portfolio-nav portfolio-prev" aria-label="Projet précédent"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="portfolio-nav portfolio-next" aria-label="Projet suivant"><i class="fas fa-chevron-right"></i></button>
       </div>
-      <div class="swiper-pagination portfolio-pagination"></div>
+      <div class="swiper portfolio-swiper" id="portfolioRowB">
+        <div class="swiper-wrapper" id="portfolioGridB"></div>
+        <div class="swiper-scrollbar portfolio-scrollbar"></div>
+      </div>
     </div>
   </section>
 

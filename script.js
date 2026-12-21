@@ -282,41 +282,73 @@ const portfolioGrid = document.getElementById('portfolioGrid');
 const designGrid = document.getElementById('designGrid');
 const modalsContainer = document.getElementById('modalsContainer');
 
-// === Swiper des projets (mobile uniquement) ===
-let portfolioSwiper = null;
+// === Double Swiper des projets ===
+// PC : 2 rangées, l'une défile vers la gauche, l'autre vers la droite.
+// Mobile : 1 seule rangée avec tous les projets.
+let portfolioSwipers = [];
 
 function initPortfolioSwiper() {
-  const root = document.getElementById('portfolioSwiper');
-  if (!root || !portfolioGrid || typeof Swiper === 'undefined') return;
+  const rowA = document.getElementById('portfolioRowA');
+  const rowB = document.getElementById('portfolioRowB');
+  const wrapperB = document.getElementById('portfolioGridB');
+  if (!rowA || !rowB || !wrapperB || !portfolioGrid || typeof Swiper === 'undefined') return;
 
+  const cards = Array.from(portfolioGrid.querySelectorAll('.project-card'));
   const mq = window.matchMedia('(max-width: 768px)');
 
-  const update = () => {
-    const cards = portfolioGrid.querySelectorAll('.project-card');
+  const baseOptions = (row) => ({
+    spaceBetween: 20,
+    grabCursor: true,
+    watchOverflow: true,
+    scrollbar: {
+      el: row.querySelector('.portfolio-scrollbar'),
+      draggable: true,
+      dragSize: 'auto'
+    }
+  });
 
-    if (mq.matches && !portfolioSwiper) {
-      root.classList.add('swiper');
-      portfolioGrid.classList.add('swiper-wrapper');
-      cards.forEach(card => card.classList.add('swiper-slide'));
-      portfolioSwiper = new Swiper(root, {
+  const update = () => {
+    portfolioSwipers.forEach(sw => sw.destroy(true, true));
+    portfolioSwipers = [];
+
+    if (mq.matches) {
+      cards.forEach(card => portfolioGrid.appendChild(card));
+      rowB.hidden = true;
+      portfolioSwipers.push(new Swiper(rowA, {
+        ...baseOptions(rowA),
         slidesPerView: 1.1,
         spaceBetween: 15,
-        grabCursor: true,
-        pagination: {
-          el: root.querySelector('.portfolio-pagination'),
-          clickable: true
+        navigation: {
+          prevEl: rowA.querySelector('.portfolio-prev'),
+          nextEl: rowA.querySelector('.portfolio-next')
         },
-        breakpoints: {
-          560: { slidesPerView: 1.6 }
-        }
-      });
-    } else if (!mq.matches && portfolioSwiper) {
-      portfolioSwiper.destroy(true, true);
-      portfolioSwiper = null;
-      root.classList.remove('swiper');
-      portfolioGrid.classList.remove('swiper-wrapper');
-      cards.forEach(card => card.classList.remove('swiper-slide'));
+        breakpoints: { 560: { slidesPerView: 1.6 } }
+      }));
+      return;
     }
+
+    const half = Math.ceil(cards.length / 2);
+    cards.slice(0, half).forEach(card => portfolioGrid.appendChild(card));
+    cards.slice(half).forEach(card => wrapperB.appendChild(card));
+    rowB.hidden = false;
+
+    const desktopOptions = (row, reverse) => ({
+      ...baseOptions(row),
+      slidesPerView: 2,
+      breakpoints: { 1200: { slidesPerView: 3 } },
+      rewind: true,
+      speed: 800,
+      initialSlide: reverse ? cards.length : 0,
+      autoplay: {
+        delay: 3500,
+        reverseDirection: reverse,
+        pauseOnMouseEnter: true,
+        disableOnInteraction: false
+      }
+    });
+
+    portfolioSwipers.push(new Swiper(rowA, desktopOptions(rowA, false)));
+    portfolioSwipers.push(new Swiper(rowB, desktopOptions(rowB, true)));
   };
 
   update();
@@ -335,7 +367,7 @@ function renderProjects() {
 
     // Création de la carte projet
     const card = document.createElement('div');
-    card.className = 'bento-card project-card' + (project.featured ? ' featured' : '');
+    card.className = 'bento-card project-card swiper-slide' + (project.featured ? ' featured' : '');
     card.setAttribute('data-aos', 'fade-up');
     card.setAttribute('data-aos-delay', (index * 100));
 

@@ -1003,40 +1003,89 @@ html {
   margin: 15px 0;
 }
 
-/* ==================== PORTFOLIO SWIPER (mobile) ==================== */
-.portfolio-pagination {
+/* ==================== PORTFOLIO DOUBLE SWIPER ==================== */
+.portfolio-rows {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.portfolio-swiper {
+  width: 100%;
+  padding-bottom: 36px;
+}
+
+.portfolio-swiper[hidden] {
   display: none;
 }
 
-.portfolio-swiper.swiper {
-  padding: 0 20px 50px;
-}
-
-.portfolio-swiper.swiper .portfolio-grid.swiper-wrapper {
-  display: flex;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-}
-
-.portfolio-swiper.swiper .project-card.swiper-slide {
+.portfolio-swiper .project-card.swiper-slide {
   height: auto;
+  min-height: 420px;
 }
 
-.portfolio-swiper.swiper .portfolio-pagination {
-  display: block;
-  bottom: 10px;
+.portfolio-swiper .portfolio-scrollbar.swiper-scrollbar {
+  left: 0;
+  width: 100%;
+  bottom: 8px;
+  height: 6px;
+  background: rgba(10,10,10,0.08);
+  border-radius: 999px;
 }
 
-.portfolio-pagination .swiper-pagination-bullet {
-  background: var(--dark);
-  opacity: 0.25;
-}
-
-.portfolio-pagination .swiper-pagination-bullet-active {
+.portfolio-scrollbar .swiper-scrollbar-drag {
   background: var(--primary);
-  opacity: 1;
+  border-radius: 999px;
+  cursor: grab;
+}
+
+.portfolio-nav {
+  display: none;
+}
+
+.portfolio-scrollbar .swiper-scrollbar-drag:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+  .portfolio-rows {
+    padding: 0 20px;
+  }
+
+  .portfolio-nav {
+    position: absolute;
+    top: 110px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--dark);
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+
+  .portfolio-prev { left: 8px; }
+  .portfolio-next { right: 8px; }
+
+  .portfolio-nav.swiper-button-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .portfolio-swiper .project-card.swiper-slide {
+    min-height: 0;
+  }
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -1156,6 +1205,10 @@ html {
 }
 
 @media (max-width: 480px) {
+  .portfolio-nav {
+    top: 100px;
+  }
+
   .hero-main h1 {
     font-size: 40px;
   }
